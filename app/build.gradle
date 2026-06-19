@@ -15,37 +15,18 @@ android {
 
         externalNativeBuild {
             cmake {
-                cppFlags "-std=c++14 -O3 -DNDEBUG -fno-strict-aliasing"
-                arguments "-DANDROID_STL=c++_shared"
-                abiFilters "arm64-v8a", "armeabi-v7a", "x86_64"
+                cppFlags "-std=c++17 -frtti -fexceptions"
             }
-        }
-    }
-
-    buildTypes {
-        release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-        debug {
-            minifyEnabled false
-            debuggable true
         }
     }
 
     externalNativeBuild {
         cmake {
             path "src/main/cpp/CMakeLists.txt"
-            version "3.22.1"
         }
-    }
-
-    buildFeatures {
-        prefab true
     }
 }
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 }
